@@ -1,0 +1,4 @@
+days_left,priority_num,user_delay_rate,risk_label
+1,2,0.6,HIGH
+5,0,0.1,LOW
+2,1,0.4,MEDIUM

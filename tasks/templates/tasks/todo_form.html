@@ -1,0 +1,74 @@
+{% extends "tasks/layout.html" %} 
+
+{% block title %}Todo Form{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+        <div class="card shadow-sm p-4">
+            <h2 class="text-center mb-4">
+                {% if form.instance.pk %}Edit Todo{% else %}Add Todo{% endif %}
+            </h2>
+
+            <!-- ⭐ IMPORTANT: Needed for file upload -->
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    <label class="form-label">Title</label>
+                    {{ form.title }}
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Description</label>
+                    {{ form.description }}
+                </div>
+
+
+
+                <div class="'mb3">
+                <label>Status</label>
+                {{ form.status }}
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Due Date</label>
+                    {{ form.due_date }}
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Priority</label>
+                    {{ form.priority }}
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Assign To</label>
+                    {{ form.assigned_to }}
+                </div>
+
+                <!-- 📎 NEW ATTACHMENT FIELD -->
+                <div class="mb-3">
+                    <label class="form-label">Attachment</label>
+                    {{ form.attachment }}
+                </div>
+
+                <div class="d-grid mb-3">
+                    <button type="submit" class="btn btn-primary">
+                        {% if form.instance.pk %}Update{% else %}Add{% endif %}
+                    </button>
+                </div>
+            </form>
+            {% if form.errors %}
+            <div class="alert alert-danger">
+                {{ form.errors }}
+            </div>
+            {% endif %}
+
+            <div class="text-center">
+                <a href="{% url 'home' %}" class="btn btn-link">← Back to Home</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

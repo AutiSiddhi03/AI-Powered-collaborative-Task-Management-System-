@@ -1,0 +1,86 @@
+{% extends "tasks/layout.html" %}
+
+{% block title %}Analytics Dashboard{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2 class="mb-4">📊 Task Analytics Dashboard</h2>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card p-3 shadow-sm">
+                <h5 class="text-center">Tasks by Priority</h5>
+                <canvas id="priorityChart"></canvas>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card p-3 shadow-sm">
+                <h5 class="text-center">Tasks by Status</h5>
+                <canvas id="statusChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <div class="card p-3 shadow-sm mt-4">
+        <h5 class="text-center">Tasks Created Per Day</h5>
+        <canvas id="dateChart"></canvas>
+    </div>
+</div>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    // Convert Django data safely into JS arrays
+    const priorityLabels = JSON.parse('{{ priority_labels|escapejs }}');
+    const priorityCounts = JSON.parse('{{ priority_counts|escapejs }}');
+
+    const statusLabels = JSON.parse('{{ status_labels|escapejs }}');
+    const statusCounts = JSON.parse('{{ status_counts|escapejs }}');
+
+    const dateLabels = JSON.parse('{{ date_labels|escapejs }}');
+    const dateCounts = JSON.parse('{{ date_counts|escapejs }}');
+
+    // Priority Pie Chart
+    new Chart(document.getElementById('priorityChart'), {
+        type: 'pie',
+        data: {
+            labels: priorityLabels,
+            datasets: [{
+                label: 'Tasks by Priority',
+                data: priorityCounts
+            }]
+        }
+    });
+
+    // Status Doughnut Chart
+    new Chart(document.getElementById('statusChart'), {
+        type: 'doughnut',
+        data: {
+            labels: statusLabels,
+            datasets: [{
+                label: 'Tasks by Status',
+                data: statusCounts
+            }]
+        }
+    });
+
+    // Tasks Created Per Day Line Chart
+    new Chart(document.getElementById('dateChart'), {
+        type: 'line',
+        data: {
+            labels: dateLabels,
+            datasets: [{
+                label: 'Tasks Created',
+                data: dateCounts,
+                fill: false,
+                tension: 0.1
+            }]
+        }
+    });
+</script>
+
+                <a href="{% url 'home' %}" class="btn btn-link">← Back</a>
+            
+{% endblock %}

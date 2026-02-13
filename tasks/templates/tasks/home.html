@@ -1,0 +1,99 @@
+{% extends "tasks/layout.html" %}
+
+{% block title %}My ToDos{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0">Your ToDos</h2>
+    
+    <a href="{% url 'add_todo' %}" class="btn btn-success btn-sm">+ Add New</a>
+    
+</div>
+
+{% if upcoming %}
+<div class="alert alert-warning">
+    <strong>⏰ Upcoming Tasks (Next 24 hrs):</strong>
+    <ul class="mb-0">
+        {% for task in upcoming %}
+            <li>{{ task.title }} - {{ task.due_date|date:"M d, H:i" }}</li>
+        {% endfor %}
+    </ul>
+</div>
+{% endif %}
+
+<div class="card shadow-sm">
+    <ul class="list-group list-group-flush">
+
+        {% for todo in todos %}
+        <li class="list-group-item d-flex justify-content-between align-items-start">
+
+            <!-- LEFT SIDE -->
+            <div>
+                <strong>
+                    <a href="{% url 'task_detail' todo.id %}" class="text-decoration-none text-dark">
+                        {{ todo.title }}
+                    </a>
+                </strong>
+
+                <!-- ✅ STATUS BADGE -->
+                {% if todo.status == 'TODO' %}
+                    <span class="badge bg-secondary ms-2">To Do</span>
+                {% elif todo.status == 'PROGRESS' %}
+                    <span class="badge bg-primary ms-2">In Progress</span>
+                {% elif todo.status == 'REVIEW' %}
+                    <span class="badge bg-warning text-dark ms-2">Review</span>
+                {% elif todo.status == 'DONE' %}
+                    <span class="badge bg-success ms-2">Done</span>
+                {% endif %}
+
+                <br>
+
+                {% if todo.description %}
+                    <small class="text-muted">{{ todo.description }}</small>
+                    <br>
+                {% endif %}
+
+                <small class="{% if todo.is_overdue %}text-danger fw-bold{% else %}text-info{% endif %}">
+                    Due:
+                    {% if todo.due_date %}
+                        {{ todo.due_date|date:"M d, Y H:i" }}
+                    {% else %}
+                        No deadline
+                    {% endif %}
+                </small>
+            </div>
+
+            <!-- RIGHT SIDE -->
+            <div class="text-end">
+
+                {% if todo.assigned_to %}
+                    <small class="text-muted d-block mb-1">
+                        Assigned to: {{ todo.assigned_to.username }}
+                    </small>
+                {% endif %}
+
+                <!-- ✅ STATUS ACTION BUTTONS -->
+                {% if todo.status == 'TODO' %}
+                    <a href="{% url 'change_status' todo.id 'PROGRESS' %}" class="btn btn-sm btn-primary me-1">Start</a>
+                {% elif todo.status == 'PROGRESS' %}
+                    <a href="{% url 'change_status' todo.id 'REVIEW' %}" class="btn btn-sm btn-warning me-1">Submit</a>
+                {% elif todo.status == 'REVIEW' %}
+                    <a href="{% url 'change_status' todo.id 'DONE' %}" class="btn btn-sm btn-success me-1">Approve</a>
+                {% endif %}
+
+                <a href="{% url 'edit_todo' todo.id %}" class="btn btn-outline-primary btn-sm me-2">Edit</a>
+                <a href="{% url 'delete_todo' todo.id %}" class="btn btn-outline-danger btn-sm">Delete</a>
+            </div>
+
+        </li>
+        {% empty %}
+        <li class="list-group-item text-center text-muted">
+            No tasks yet. Start by adding one!
+        </li>
+        {% endfor %}
+
+    </ul>
+</div>
+
+{% endblock %}

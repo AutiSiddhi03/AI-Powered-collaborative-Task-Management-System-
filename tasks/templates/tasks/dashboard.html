@@ -1,0 +1,39 @@
+{% extends "tasks/layout.html" %}
+
+{% block content %}
+
+<h2>📊 AI Productivity Dashboard</h2>
+
+<div class="card">
+    <h3>📈 Performance Overview</h3>
+    <p><strong>Total Tasks:</strong> {{ insights.total_tasks }}</p>
+    <p><strong>Completed Tasks:</strong> {{ insights.completed_tasks }}</p>
+    <p><strong>Completion Rate:</strong> {{ insights.completion_rate }}%</p>
+</div>
+
+<div class="card">
+    <h3>⏳ Delay Analysis</h3>
+    <p><strong>Delay Rate:</strong> {{ insights.delay_rate }}</p>
+    {% if insights.delay_rate > 0.5 %}
+        <p style="color:red;">⚠ You frequently delay tasks</p>
+    {% else %}
+        <p style="color:green;">✅ Good time management</p>
+    {% endif %}
+</div>
+
+<div class="card">
+    <h3>🏆 Productivity Pattern</h3>
+    <p><strong>Most Productive Day:</strong>
+        {% if insights.best_day == 1 %}Sunday
+        {% elif insights.best_day == 2 %}Monday
+        {% elif insights.best_day == 3 %}Tuesday
+        {% elif insights.best_day == 4 %}Wednesday
+        {% elif insights.best_day == 5 %}Thursday
+        {% elif insights.best_day == 6 %}Friday
+        {% elif insights.best_day == 7 %}Saturday
+        {% else %}Not enough data
+        {% endif %}
+    </p>
+</div>
+<a href="{% url 'home' %}" class="btn btn-link">← Back</a>
+{% endblock %}

@@ -1,0 +1,232 @@
+/* 🌞 LIGHT THEME (DEFAULT) */
+:root {
+    --bg: #f5f7fb;
+    --card-bg: #ffffff;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+    --primary: #3b82f6;
+    --primary-hover: #2563eb;
+    --success: #22c55e;
+    --danger: #ef4444;
+}
+
+/* 🌙 DARK THEME */
+[data-theme="dark"] {
+    --bg: #0f172a;
+    --card-bg: #1e293b;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --border: #334155;
+    --primary: #60a5fa;
+    --primary-hover: #3b82f6;
+    --success: #4ade80;
+    --danger: #f87171;
+}
+
+/* GLOBAL */
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* CARDS */
+.card,
+.auth-card,
+.form-card,
+.detail-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+    transition: background 0.3s ease, border 0.3s ease;
+}
+
+/* Slight glow in dark mode */
+[data-theme="dark"] .card,
+[data-theme="dark"] .auth-card,
+[data-theme="dark"] .form-card,
+[data-theme="dark"] .detail-card {
+    box-shadow: 0 4px 18px rgba(0,0,0,0.4);
+}
+
+.auth-card,
+.form-card {
+    max-width: 420px;
+    margin: auto;
+    padding: 30px;
+}
+
+.detail-card {
+    max-width: 650px;
+    margin: auto;
+    padding: 30px;
+}
+
+/* HEADINGS */
+h1, h2, h3, h4, h5 {
+    color: var(--text);
+    font-weight: 600;
+}
+
+/* TABLES */
+.table {
+    color: var(--text);
+    border-color: var(--border);
+}
+
+.table-light {
+    background: var(--card-bg) !important;
+}
+
+/* MUTED TEXT */
+.text-muted {
+    color: var(--muted) !important;
+}
+
+/* DARK MODE TEXT FIX (important) */
+[data-theme="dark"] .text-dark,
+[data-theme="dark"] .text-body,
+[data-theme="dark"] label,
+[data-theme="dark"] p,
+[data-theme="dark"] span,
+[data-theme="dark"] small,
+[data-theme="dark"] strong,
+[data-theme="dark"] b {
+    color: var(--text) !important;
+}
+
+/* FORMS */
+label {
+    font-weight: 500;
+}
+
+input,
+textarea,
+select {
+    background: var(--card-bg) !important;
+    color: var(--text) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 8px;
+    padding: 10px;
+    width: 100%;
+    transition: border 0.2s ease, box-shadow 0.2s ease;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+    border-color: var(--primary) !important;
+    box-shadow: 0 0 0 2px rgba(59,130,246,0.2);
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--muted);
+}
+
+/* BUTTONS */
+.btn {
+    border-radius: 8px;
+    font-weight: 500;
+    padding: 8px 16px;
+}
+
+.btn-primary {
+    background: var(--primary);
+    border: none;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: var(--primary-hover);
+}
+
+.btn-success {
+    background: var(--success);
+    border: none;
+    color: white;
+}
+
+.btn-danger {
+    background: var(--danger);
+    border: none;
+    color: white;
+}
+
+/* TODO ITEMS */
+.todo-item {
+    padding: 12px;
+    margin-bottom: 12px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.todo-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(0,0,0,0.08);
+}
+
+/* COMPLETED TASK */
+.completed,
+.completed-task {
+    text-decoration: line-through;
+    color: var(--muted);
+    opacity: 0.75;
+}
+
+/* STATUS BADGES */
+.badge-low {
+    background: #94a3b8;
+    color: white;
+}
+
+.badge-medium {
+    background: #fbbf24;
+    color: #1f2937;
+}
+
+.badge-high {
+    background: #ef4444;
+    color: white;
+}
+
+/* Bootstrap badge fixes for dark mode */
+[data-theme="dark"] .badge-warning {
+    background: #facc15;
+    color: #1e293b !important;
+}
+
+[data-theme="dark"] .badge-success {
+    background: #22c55e;
+    color: #0f172a !important;
+}
+
+/* LINKS */
+a {
+    color: var(--primary);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Smooth transitions */
+* {
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.card {
+    background: #f4f6f8;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+

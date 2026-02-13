@@ -1,0 +1,105 @@
+{% extends "tasks/layout.html" %}
+
+{% block title %}Task Details{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-md-7 col-lg-6">
+        <div class="card shadow-sm p-4">
+
+            <h2 class="mb-3">
+                {{ task.title }}
+
+                <!-- Priority Badge -->
+                {% if task.priority == 'H' %}
+                    <span class="badge bg-danger ms-2">High</span>
+                {% elif task.priority == 'M' %}
+                    <span class="badge bg-warning text-dark ms-2">Medium</span>
+                {% else %}
+                    <span class="badge bg-success ms-2">Low</span>
+                {% endif %}
+            </h2>
+
+            <p class="text-muted">{{ task.description }}</p>
+
+            <hr>
+
+            <hr>
+
+<h4>💬 Comments</h4>
+
+<!-- Comment Form -->
+<form method="POST" class="mb-4">
+    {% csrf_token %}
+    {{ form.text }}
+    <button type="submit" class="btn btn-primary btn-sm mt-2">Add Comment</button>
+</form>
+
+<!-- Comment List -->
+{% for comment in comments %}
+    <div class="card mb-2 shadow-sm">
+        <div class="card-body p-2">
+            <strong>{{ comment.user.username }}</strong>
+            <small class="text-muted"> • {{ comment.created_at|date:"M d, Y H:i" }}</small>
+            <p class="mb-0 mt-1">{{ comment.text }}</p>
+        </div>
+    </div>
+{% empty %}
+    <p class="text-muted">No comments yet.</p>
+{% endfor %}
+
+            <p>
+                <strong>Status:</strong>
+                {% if task.completed %}
+                    <span class="text-success">Completed</span>
+                {% else %}
+                    <span class="text-warning">Pending</span>
+                {% endif %}
+            </p>
+
+            <p>
+                <strong>Due Date:</strong>
+                {% if task.due_date %}
+                    {{ task.due_date|date:"M d, Y H:i" }}
+                {% else %}
+                    No deadline
+                {% endif %}
+            </p>
+
+            <div class="mt-4 d-flex justify-content-between">
+                <div>
+                    <a href="{% url 'toggle_task' task.id %}" 
+                       class="btn btn-sm {% if task.completed %}btn-secondary{% else %}btn-success{% endif %}">
+                        {% if task.completed %}Mark Pending{% else %}Mark Done{% endif %}
+                    </a>
+
+                    <a href="{% url 'edit_todo' task.id %}" class="btn btn-outline-primary btn-sm">
+                        Edit
+                    </a>
+
+                    <a href="{% url 'delete_todo' task.id %}" class="btn btn-outline-danger btn-sm">
+                        Delete
+                    </a>
+                </div>
+
+
+            <p>
+            <strong>Attachment:</strong><br>
+            {% if task.attachment %}
+                <a href="{{ task.attachment.url }}" target="_blank" class="btn btn-sm btn-outline-info">
+                    📎 View Attachment
+                </a>
+            {% else %}
+                No file attached
+            {% endif %}
+            </p>
+
+                <a href="{% url 'home' %}" class="btn btn-link">← Back</a>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}
