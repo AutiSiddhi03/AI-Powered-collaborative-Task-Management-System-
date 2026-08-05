@@ -19,3 +19,5 @@ def predict_priority(title, description, due_date):
 
     prediction = model.predict(features)[0]
     return prediction.upper()
+
+
